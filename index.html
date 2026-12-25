@@ -951,6 +951,79 @@ p { text-wrap: pretty; }
   .brand__name { font-size: 11.5px; }
 }
 
+/* ---------- WRBSA additions: the breed section ---------- */
+.breed__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+.breed__copy > p { color: var(--muted); max-width: 640px; margin-bottom: 18px; }
+.breed__copy > p strong { color: var(--heading); }
+.breed__copy > p em { color: var(--ink); }
+.breed__glance {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: clamp(26px, 3vw, 36px);
+  position: sticky;
+  top: 120px;
+}
+.breed__glance h3 {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.breed__glance dl { margin: 0; }
+.breed__glance dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 11px;
+  border-top: 1px dotted var(--line);
+}
+.breed__glance dt { font-size: 13.5px; color: var(--muted); }
+.breed__glance dd { margin: 0; font-weight: 600; font-size: 14px; color: var(--heading); text-align: right; }
+.breed__glance-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.varieties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px clamp(24px, 3vw, 44px);
+  margin-top: clamp(40px, 5vw, 60px);
+}
+.variety { border-top: 1px solid var(--line); padding-top: 22px; }
+.variety__numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+.variety h3 { font-size: 1.24rem; margin-bottom: 6px; }
+.variety__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.variety > p:last-child { color: var(--muted); font-size: 15.5px; }
+
 </style>
 </head>
 <body>
@@ -987,6 +1060,7 @@ p { text-wrap: pretty; }
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul class="site-nav__list">
           <li><a href="#mission">Mission</a></li>
+          <li><a href="#breed">Breed</a></li>
           <li><a href="#standards">Standards</a></li>
           <li><a href="#custodian">Custodian</a></li>
           <li><a href="#sponsor">Sponsor</a></li>
@@ -1097,10 +1171,42 @@ p { text-wrap: pretty; }
       </div>
     </section>
 
+    <section class="section" id="breed" aria-labelledby="breed-heading">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="section-head__index">02 · The breed</p>
+            <h2 id="breed-heading">One breed, <em>built to work.</em></h2>
+          </div>
+          <p class="section-head__intro">The German Shepherd Dog is a German herding breed standardised for working ability. This association works with this breed only.</p>
+        </div>
+        <div class="breed__grid">
+          <div class="breed__copy reveal">
+            <p><strong>German Shepherd Dog</strong> (German: <em>Deutscher Schäferhund</em>) is a medium to large herding breed from Germany, classified by the FCI in Group 1, Sheepdogs and Cattledogs, under standard No. 166. The typical dog is black and tan with a saddle marking and a dense double coat.</p>
+            <p>The breed was standardised from the working herding dogs of Germany at the end of the nineteenth century. Captain Max von Stephanitz founded the breed society in 1899 and set the type still sought today: medium sized, strong and sinewy, with a level back and a reaching gait made to cover ground all day.</p>
+            <p>German Shepherds are loyal, confident, courageous and intelligent, with a strong willingness to work in herding, search, detection and protection sport. That combination is why the breed matters to this project. It demands a job, daily exercise and <strong>reward-based training only</strong>, which is exactly what our welfare standards require.</p>
+          </div>
+          <aside class="breed__glance reveal" aria-label="Breed at a glance">
+            <h3>At a glance</h3>
+            <dl>
+              <div><dt>Origin</dt><dd>Germany</dd></div>
+              <div><dt>Classification</dt><dd>FCI Group 1 · Standard No. 166</dd></div>
+              <div><dt>Height at withers</dt><dd>60–65 cm dogs · 55–60 cm bitches</dd></div>
+              <div><dt>Weight</dt><dd>30–40 kg dogs · 22–32 kg bitches</dd></div>
+              <div><dt>Typical lifespan</dt><dd>About 10–13 years</dd></div>
+              <div><dt>Coat</dt><dd>Double coat, typically black and tan</dd></div>
+              <div><dt>Bred for</dt><dd>Herding, guarding, working service</dd></div>
+            </dl>
+            <p class="breed__glance-foot">Ideal heights per the FCI standard. Figures describe the breed, not any individual dog.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="custodian" aria-labelledby="custodian-heading">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-head__index">02 · Custodians</p>
+          <p class="section-head__index">03 · Custodians</p>
           <h2 id="custodian-heading">Become a <em>custodian.</em></h2>
         </div>
         <div class="about__grid">
@@ -1130,7 +1236,7 @@ p { text-wrap: pretty; }
       <div class="wrap">
         <div class="section-head section-head--split reveal">
           <div>
-            <p class="section-head__index">03 · Sponsors</p>
+            <p class="section-head__index">04 · Sponsors</p>
             <h2 id="sponsor-heading">Sponsor a <em>litter.</em></h2>
           </div>
           <p class="section-head__intro">We approach sponsors with private-banking discipline: research file → 30-second brief → meeting → recap email → action plan with owner and date. No hype, no fake commitments.</p>
@@ -1159,7 +1265,7 @@ p { text-wrap: pretty; }
     <section class="section" id="welfare" aria-labelledby="welfare-heading">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-head__index">04 · Welfare</p>
+          <p class="section-head__index">05 · Welfare</p>
           <h2 id="welfare-heading">Welfare &amp; <em>SPCA pathway</em></h2>
         </div>
         <p style="max-width:760px;color:var(--muted);margin-bottom:18px">The SPCA is engaged as a <strong>welfare auditor</strong>, with Five Freedoms alignment, inspection rights, and removal rights for any dog in our care. We <strong>never claim SPCA endorsement</strong> unless granted in writing.</p>
@@ -1177,7 +1283,7 @@ p { text-wrap: pretty; }
     <section class="section section--faq" id="faq" aria-labelledby="faq-heading">
       <div class="wrap faq__grid">
         <div class="section-head reveal">
-          <p class="section-head__index">05 · Questions</p>
+          <p class="section-head__index">06 · Questions</p>
           <h2 id="faq-heading">Asked <em>often.</em></h2>
           <p class="section-head__intro">Straight answers, short. Anything else, ask the founding team through the <a href="#contact">contact section</a> below.</p>
         </div>
@@ -1252,7 +1358,7 @@ p { text-wrap: pretty; }
     <section class="section section--about" id="contact" aria-labelledby="contact-heading">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-head__index">06 · Contact</p>
+          <p class="section-head__index">07 · Contact</p>
           <h2 id="contact-heading">Contact</h2>
         </div>
         <div class="about__grid">
